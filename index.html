@@ -1,0 +1,448 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#1D9E75;--teal-lt:#E1F5EE;--teal-dk:#085041;--amber:#EF9F27;--amber-lt:#FAEEDA;--blue:#378ADD;--blue-lt:#E6F1FB;--green:#639922;--green-lt:#EAF3DE;--gray-lt:#F1EFE8;--red:#E24B4A}
+.sr-only{position:absolute;left:-9999px}
+.app{font-family:var(--font-sans);min-height:600px}
+
+/* HEADER */
+.hdr{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:0.5px solid var(--color-border-tertiary);flex-wrap:wrap}
+.hdr-brand{flex:1}
+.hdr-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.hdr-sub{font-size:12px;color:var(--color-text-secondary);margin-top:1px}
+.hdr-countdown{display:flex;gap:8px;align-items:center}
+.cd-box{text-align:center;padding:7px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);min-width:60px}
+.cd-num{font-size:17px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.cd-lbl{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.edit-date-btn{font-size:11px;color:var(--color-text-secondary);background:transparent;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:5px 10px;cursor:pointer}
+.edit-date-btn:hover{border-color:var(--color-border-primary);color:var(--color-text-primary)}
+.hdr-ring{display:flex;align-items:center;gap:8px}
+.ring-label{text-align:right}
+.ring-pct{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.ring-sub{font-size:10px;color:var(--color-text-secondary)}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:0.5px solid var(--color-border-tertiary);padding:0 20px}
+.tab{font-size:13px;padding:10px 16px;border:none;background:transparent;cursor:pointer;color:var(--color-text-secondary);border-bottom:2px solid transparent;margin-bottom:-0.5px}
+.tab:hover{color:var(--color-text-primary)}
+.tab.on{color:var(--teal);border-bottom-color:var(--teal);font-weight:500}
+
+/* SEARCH BAR */
+.search-bar{display:flex;gap:8px;padding:12px 20px;border-bottom:0.5px solid var(--color-border-tertiary);align-items:center}
+.search-bar input{flex:1;font-size:13px;padding:7px 12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.filter-btn{font-size:11px;padding:6px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;color:var(--color-text-secondary);white-space:nowrap}
+.filter-btn.on{border-color:var(--teal);color:var(--teal);background:var(--teal-lt)}
+.pace-chip{font-size:11px;padding:6px 10px;border-radius:var(--border-radius-md);background:var(--amber-lt);color:#854F0B;white-space:nowrap;border:0.5px solid #EF9F27}
+
+/* DASHBOARD */
+.dashboard{padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.sec-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;cursor:pointer;transition:border-color 0.15s}
+.sec-card:hover{border-color:var(--teal)}
+.sec-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sec-card-name{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+.sec-pips{display:flex;gap:3px;margin-top:8px;flex-wrap:wrap}
+.pip{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.pip.s0{background:var(--color-border-tertiary)}
+.pip.s1{background:var(--amber)}
+.pip.s2{background:var(--blue)}
+.pip.s3{background:var(--teal)}
+.sec-stats{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sec-stat{font-size:10px;color:var(--color-text-secondary)}
+.add-sec-card{border:0.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:100px;color:var(--color-text-secondary);font-size:13px;background:transparent}
+.add-sec-card:hover{border-color:var(--teal);color:var(--teal)}
+
+/* STUDY LIST */
+.study-list{display:flex;min-height:440px}
+.sl-sidebar{width:200px;flex-shrink:0;border-right:0.5px solid var(--color-border-tertiary);overflow-y:auto;max-height:440px}
+.sl-sec-btn{width:100%;text-align:left;padding:9px 14px;border:none;background:transparent;cursor:pointer;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px}
+.sl-sec-btn:hover{background:var(--color-background-secondary)}
+.sl-sec-btn.on{background:var(--color-background-secondary);border-left:2px solid var(--teal)}
+.sl-sec-name{flex:1;font-size:12px;color:var(--color-text-primary);font-weight:500}
+.sl-sec-pct{font-size:10px;color:var(--color-text-secondary)}
+.sl-mini-bar{width:28px;height:3px;background:var(--color-border-tertiary);border-radius:2px;overflow:hidden;margin-top:2px}
+.sl-mini-fill{height:100%;background:var(--teal)}
+.sl-content{flex:1;padding:14px 18px;overflow-y:auto;max-height:440px}
+.sl-content-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sl-sec-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.add-topic-btn{font-size:11px;padding:5px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;color:var(--color-text-secondary)}
+.add-topic-btn:hover{border-color:var(--teal);color:var(--teal)}
+
+/* TOPIC ROWS */
+.topic-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--border-radius-md);margin-bottom:5px;border:0.5px solid transparent;cursor:pointer;transition:all 0.15s}
+.topic-row:hover{background:var(--color-background-secondary)}
+.topic-row.s0{border-color:var(--color-border-tertiary)}
+.topic-row.s1{background:var(--amber-lt);border-color:#EF9F27}
+.topic-row.s2{background:var(--blue-lt);border-color:#378ADD}
+.topic-row.s3{background:var(--green-lt);border-color:#639922}
+.topic-status-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.topic-row.s0 .topic-status-dot{background:var(--color-border-tertiary)}
+.topic-row.s1 .topic-status-dot{background:var(--amber)}
+.topic-row.s2 .topic-status-dot{background:var(--blue)}
+.topic-row.s3 .topic-status-dot{background:var(--teal)}
+.topic-name{flex:1;font-size:13px;color:var(--color-text-primary)}
+.topic-status-label{font-size:10px;color:var(--color-text-secondary)}
+.topic-row.s1 .topic-status-label{color:#854F0B}
+.topic-row.s2 .topic-status-label{color:#185FA5}
+.topic-row.s3 .topic-status-label{color:var(--teal-dk)}
+.topic-del{background:transparent;border:none;cursor:pointer;font-size:13px;color:var(--color-text-tertiary);padding:2px 4px;opacity:0;transition:opacity 0.15s}
+.topic-row:hover .topic-del{opacity:1}
+.topic-del:hover{color:var(--red)}
+.topic-hint{font-size:10px;color:var(--color-text-secondary);margin-bottom:8px;padding-left:2px}
+
+/* NOTES */
+.notes-wrap{margin-top:12px;border-top:0.5px solid var(--color-border-tertiary);padding-top:12px}
+.notes-lbl{font-size:11px;color:var(--color-text-secondary);margin-bottom:5px}
+.notes-wrap textarea{width:100%;font-size:12px;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);resize:vertical;min-height:64px;font-family:var(--font-sans);line-height:1.5}
+
+/* MODAL */
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;z-index:100}
+.modal{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:20px;width:320px;max-width:90vw}
+.modal h3{font-size:14px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary)}
+.modal input[type=date],.modal input[type=text]{width:100%;font-size:13px;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);margin-bottom:10px}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end}
+.btn-ghost{font-size:12px;padding:7px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;color:var(--color-text-secondary)}
+.btn-ghost:hover{border-color:var(--color-border-primary)}
+.btn-primary{font-size:12px;padding:7px 14px;border-radius:var(--border-radius-md);background:var(--teal);border:none;cursor:pointer;color:#fff;font-weight:500}
+.btn-primary:hover{background:var(--teal-dk)}
+
+/* INLINE ADD */
+.inline-add{display:flex;gap:6px;margin-top:6px;margin-bottom:10px}
+.inline-add input{flex:1;font-size:12px;padding:6px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.inline-add button{font-size:11px;padding:6px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;color:var(--color-text-secondary)}
+.inline-add button:hover{background:var(--color-background-secondary)}
+.empty-state{text-align:center;padding:30px 20px;color:var(--color-text-secondary);font-size:13px}
+
+/* OVERALL STATS BAR */
+.stats-strip{display:flex;gap:0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.stat-pill{flex:1;text-align:center;padding:8px 4px;border-right:0.5px solid var(--color-border-tertiary)}
+.stat-pill:last-child{border-right:none}
+.stat-big{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.stat-tiny{font-size:10px;color:var(--color-text-secondary);margin-top:1px}
+</style>
+
+<h2 class="sr-only">Medical exam study tracker — dashboard and topic list views</h2>
+<div class="app" id="app"></div>
+
+<script>
+// 🔥 FIREBASE SETUP
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ⚠️ change this later if you add login
+const USER_ID = "user1";
+
+const SECTIONS_DEFAULT = [
+  {id:1,name:'Cardiology',subtopics:[{id:101,name:'Heart failure',s:0},{id:102,name:'Arrhythmias',s:0},{id:103,name:'Ischemic heart disease',s:0},{id:104,name:'Valvular disease',s:0},{id:105,name:'Hypertension',s:0},{id:106,name:'Cardiomyopathy',s:0},{id:107,name:'Pericardial disease',s:0},{id:108,name:'Congenital heart disease',s:0}]},
+  {id:2,name:'Pulmonology',subtopics:[{id:201,name:'COPD',s:0},{id:202,name:'Asthma',s:0},{id:203,name:'Pneumonia',s:0},{id:204,name:'Pleural disease',s:0},{id:205,name:'Pulmonary embolism',s:0},{id:206,name:'Interstitial lung disease',s:0},{id:207,name:'Lung cancer',s:0},{id:208,name:'Respiratory failure',s:0}]},
+  {id:3,name:'Nephrology',subtopics:[{id:301,name:'Acute kidney injury',s:0},{id:302,name:'Chronic kidney disease',s:0},{id:303,name:'Glomerulonephritis',s:0},{id:304,name:'Tubular disorders',s:0},{id:305,name:'Electrolyte disorders',s:0},{id:306,name:'Acid-base disorders',s:0},{id:307,name:'Dialysis & transplant',s:0}]},
+  {id:4,name:'Neurology',subtopics:[{id:401,name:'Stroke & TIA',s:0},{id:402,name:'Epilepsy',s:0},{id:403,name:'Dementia',s:0},{id:404,name:'Headache disorders',s:0},{id:405,name:'Movement disorders',s:0},{id:406,name:'Multiple sclerosis',s:0},{id:407,name:'Peripheral neuropathy',s:0},{id:408,name:'Myasthenia gravis',s:0}]},
+  {id:5,name:'Gastroenterology',subtopics:[{id:501,name:'GERD & peptic ulcer',s:0},{id:502,name:'Inflammatory bowel disease',s:0},{id:503,name:'Irritable bowel syndrome',s:0},{id:504,name:'Liver disease & cirrhosis',s:0},{id:505,name:'Pancreatitis',s:0},{id:506,name:'GI bleeding',s:0},{id:507,name:'Colorectal cancer',s:0},{id:508,name:'Hepatitis',s:0}]},
+  {id:6,name:'Endocrinology',subtopics:[{id:601,name:'Diabetes mellitus',s:0},{id:602,name:'Thyroid disorders',s:0},{id:603,name:'Adrenal disorders',s:0},{id:604,name:'Pituitary disorders',s:0},{id:605,name:'Calcium & bone disorders',s:0},{id:606,name:'Obesity & metabolic syndrome',s:0}]},
+  {id:7,name:'Hematology',subtopics:[{id:701,name:'Anemia',s:0},{id:702,name:'Leukemia',s:0},{id:703,name:'Lymphoma',s:0},{id:704,name:'Coagulation disorders',s:0},{id:705,name:'Thrombocytopenia',s:0},{id:706,name:'Transfusion medicine',s:0}]},
+  {id:8,name:'Infectious Disease',subtopics:[{id:801,name:'Sepsis & septic shock',s:0},{id:802,name:'HIV/AIDS',s:0},{id:803,name:'Tuberculosis',s:0},{id:804,name:'STIs',s:0},{id:805,name:'Urinary tract infections',s:0},{id:806,name:'Meningitis & encephalitis',s:0},{id:807,name:'Antimicrobial therapy',s:0},{id:808,name:'Tropical diseases',s:0}]},
+  {id:9,name:'Rheumatology',subtopics:[{id:901,name:'Rheumatoid arthritis',s:0},{id:902,name:'Systemic lupus erythematosus',s:0},{id:903,name:'Gout & pseudogout',s:0},{id:904,name:'Osteoarthritis',s:0},{id:905,name:'Vasculitis',s:0},{id:906,name:'Spondyloarthropathies',s:0}]},
+  {id:10,name:'Oncology',subtopics:[{id:1001,name:'Lung cancer',s:0},{id:1002,name:'Breast cancer',s:0},{id:1003,name:'Colorectal cancer',s:0},{id:1004,name:'Prostate cancer',s:0},{id:1005,name:'Hematologic malignancies',s:0},{id:1006,name:'Cancer screening',s:0},{id:1007,name:'Palliative care',s:0}]}
+];
+
+let ST = null;
+let nextId = 5000;
+let saveTimer = null;
+let modal = null;
+let showAddInline = false;
+let searchQ = '';
+let filterStatus = -1; // -1 = all
+
+const STATUS_LABELS = ['not started','in progress','reviewed','mastered'];
+const STATUS_COLORS = ['s0','s1','s2','s3'];
+
+async function load() {
+  try {
+    const docSnap = await getDoc(doc(db, "med_tracker", USER_ID));
+
+    if (docSnap.exists()) {
+      ST = docSnap.data();
+    } else {
+      ST = {
+        examDate: new Date(Date.now()+548*86400000).toISOString().split('T')[0],
+        view: 'dashboard',
+        selSection: 0,
+        sections: JSON.parse(JSON.stringify(SECTIONS_DEFAULT)),
+        notes: {}
+      };
+    }
+  } catch (e) {
+    console.error("Load error:", e);
+  }
+
+  render();
+}
+
+
+function save() {
+  clearTimeout(saveTimer);
+
+  saveTimer = setTimeout(async () => {
+    try {
+      await setDoc(doc(db, "med_tracker", USER_ID), ST);
+    } catch (e) {
+      console.error("Save error:", e);
+    }
+  }, 400);
+}
+
+function allTopics() { return ST.sections.flatMap(s=>s.subtopics); }
+function secPct(s) { if(!s.subtopics.length)return 0; return Math.round(s.subtopics.filter(t=>t.s===3).length/s.subtopics.length*100); }
+
+function countdown() {
+  const exam = new Date(ST.examDate);
+  const now = new Date();
+  const days = Math.max(0,Math.round((exam-now)/86400000));
+  return {days, weeks: Math.round(days/7)};
+}
+
+function pace() {
+  const all = allTopics();
+  const remaining = all.filter(t=>t.s<3).length;
+  const {weeks} = countdown();
+  if(!weeks) return null;
+  return Math.ceil(remaining/weeks);
+}
+
+function ring(pct, r=22, stroke=3) {
+  const C = 2*Math.PI*r;
+  const dash = (pct/100*C).toFixed(1);
+  return `<svg width="${(r+stroke)*2}" height="${(r+stroke)*2}" viewBox="0 0 ${(r+stroke)*2} ${(r+stroke)*2}">
+    <circle cx="${r+stroke}" cy="${r+stroke}" r="${r}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="${stroke}"/>
+    <circle cx="${r+stroke}" cy="${r+stroke}" r="${r}" fill="none" stroke="#1D9E75" stroke-width="${stroke}"
+      stroke-dasharray="${dash} ${C.toFixed(1)}" stroke-linecap="round"
+      transform="rotate(-90 ${r+stroke} ${r+stroke})"/>
+    <text x="${r+stroke}" y="${r+stroke+4}" text-anchor="middle" font-size="10" font-weight="500" fill="var(--color-text-primary)">${pct}%</text>
+  </svg>`;
+}
+
+function bigRing(pct) {
+  const r=24,stroke=4;
+  const C=2*Math.PI*r;
+  const dash=(pct/100*C).toFixed(1);
+  return `<svg width="${(r+stroke)*2}" height="${(r+stroke)*2}" viewBox="0 0 ${(r+stroke)*2} ${(r+stroke)*2}">
+    <circle cx="${r+stroke}" cy="${r+stroke}" r="${r}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="${stroke}"/>
+    <circle cx="${r+stroke}" cy="${r+stroke}" r="${r}" fill="none" stroke="#1D9E75" stroke-width="${stroke}"
+      stroke-dasharray="${dash} ${C.toFixed(1)}" stroke-linecap="round"
+      transform="rotate(-90 ${r+stroke} ${r+stroke})"/>
+    <text x="${r+stroke}" y="${r+stroke+4}" text-anchor="middle" font-size="11" font-weight="500" fill="var(--color-text-primary)">${pct}%</text>
+  </svg>`;
+}
+
+function renderApp() {
+  const all = allTopics();
+  const mastered = all.filter(t=>t.s===3).length;
+  const inprog = all.filter(t=>t.s===1).length;
+  const reviewed = all.filter(t=>t.s===2).length;
+  const notStarted = all.filter(t=>t.s===0).length;
+  const overallPct = all.length ? Math.round(mastered/all.length*100) : 0;
+  const {days,weeks} = countdown();
+  const examLabel = new Date(ST.examDate).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const p = pace();
+
+  const filterBtns = [
+    {v:-1,label:'all topics'},
+    {v:1,label:'in progress'},
+    {v:2,label:'reviewed'},
+    {v:3,label:'mastered'},
+    {v:0,label:'not started'},
+  ].map(b=>`<button class="filter-btn ${filterStatus===b.v?'on':''}" onclick="setFilter(${b.v})">${b.label}</button>`).join('');
+
+  const header = `<div class="hdr">
+    <div class="hdr-brand">
+      <div class="hdr-title">Medical Exam Tracker</div>
+      <div class="hdr-sub">exam on ${examLabel}</div>
+    </div>
+    <div class="hdr-countdown">
+      <div class="cd-box"><div class="cd-num">${days.toLocaleString()}</div><div class="cd-lbl">days</div></div>
+      <div class="cd-box"><div class="cd-num">${weeks}</div><div class="cd-lbl">weeks</div></div>
+      <button class="edit-date-btn" onclick="openDateModal()">set exam date</button>
+    </div>
+    <div class="hdr-ring">
+      <div class="ring-label"><div class="ring-pct">${overallPct}%</div><div class="ring-sub">mastered</div></div>
+      ${bigRing(overallPct)}
+    </div>
+  </div>`;
+
+  const statsStrip = `<div class="stats-strip">
+    <div class="stat-pill"><div class="stat-big">${all.length}</div><div class="stat-tiny">total topics</div></div>
+    <div class="stat-pill"><div class="stat-big" style="color:#854F0B">${inprog}</div><div class="stat-tiny">in progress</div></div>
+    <div class="stat-pill"><div class="stat-big" style="color:#185FA5">${reviewed}</div><div class="stat-tiny">reviewed</div></div>
+    <div class="stat-pill"><div class="stat-big" style="color:#3B6D11">${mastered}</div><div class="stat-tiny">mastered</div></div>
+    ${p!==null?`<div class="stat-pill"><div class="stat-big" style="color:#854F0B">${p}</div><div class="stat-tiny">topics/week needed</div></div>`:''}
+  </div>`;
+
+  const tabs = `<div class="tabs">
+    <button class="tab ${ST.view==='dashboard'?'on':''}" onclick="setView('dashboard')">dashboard</button>
+    <button class="tab ${ST.view==='list'?'on':''}" onclick="setView('list')">study list</button>
+  </div>`;
+
+  let viewHtml = '';
+  if (ST.view === 'dashboard') {
+    const cards = ST.sections.map((s,i)=>{
+      const pct = secPct(s);
+      const pips = s.subtopics.map(t=>`<div class="pip s${t.s}" title="${t.name}"></div>`).join('');
+      const counts = [0,1,2,3].map(v=>s.subtopics.filter(t=>t.s===v).length);
+      return `<div class="sec-card" onclick="goSection(${i})">
+        <div class="sec-card-top">
+          <div class="sec-card-name">${s.name}</div>
+          ${ring(pct)}
+        </div>
+        <div class="sec-pips">${pips}</div>
+        <div class="sec-stats">
+          <span class="sec-stat">${counts[0]} remaining</span>
+          ${counts[3]?`<span class="sec-stat" style="color:#3B6D11">${counts[3]} mastered</span>`:''}
+        </div>
+      </div>`;
+    }).join('');
+    viewHtml = `<div class="dashboard">
+      ${cards}
+      <div class="add-sec-card" onclick="openAddSectionModal()">+ add section</div>
+    </div>`;
+  } else {
+    const sec = ST.sections[ST.selSection] || ST.sections[0];
+    const sidebarItems = ST.sections.map((s,i)=>{
+      const pct = secPct(s);
+      return `<button class="sl-sec-btn ${i===ST.selSection?'on':''}" onclick="selSection(${i})">
+        <div style="flex:1">
+          <div class="sl-sec-name">${s.name}</div>
+          <div class="sl-mini-bar"><div class="sl-mini-fill" style="width:${pct}%"></div></div>
+        </div>
+        <span class="sl-sec-pct">${pct}%</span>
+      </button>`;
+    }).join('');
+
+    let topics = sec ? sec.subtopics : [];
+    if(searchQ) topics = topics.filter(t=>t.name.toLowerCase().includes(searchQ.toLowerCase()));
+    if(filterStatus>=0) topics = topics.filter(t=>t.s===filterStatus);
+
+    const rows = topics.map(t=>`<div class="topic-row s${t.s}" onclick="cycleStatus(${sec.id},${t.id})">
+      <div class="topic-status-dot"></div>
+      <span class="topic-name">${t.name}</span>
+      <span class="topic-status-label">${STATUS_LABELS[t.s]}</span>
+      <button class="topic-del" onclick="event.stopPropagation();delTopic(${sec.id},${t.id})" title="remove">×</button>
+    </div>`).join('');
+
+    const noteKey = sec ? 'n_'+sec.id : '';
+    const noteVal = (ST.notes && ST.notes[noteKey]) || '';
+
+    const addForm = showAddInline ? `<div class="inline-add">
+      <input type="text" id="new-t-input" placeholder="subtopic name" autofocus />
+      <button onclick="doAddTopic(${sec?sec.id:0})">add</button>
+      <button onclick="hideAddInline()">cancel</button>
+    </div>` : '';
+
+    viewHtml = `<div class="study-list">
+      <div class="sl-sidebar">${sidebarItems}</div>
+      <div class="sl-content">
+        <div class="sl-content-hdr">
+          <div class="sl-sec-title">${sec?sec.name:''}</div>
+          <button class="add-topic-btn" onclick="showAdd()">+ subtopic</button>
+        </div>
+        <div class="topic-hint">click any topic to cycle status &rarr;</div>
+        ${addForm}
+        ${rows || '<div class="empty-state">no topics match your filter</div>'}
+        ${sec?`<div class="notes-wrap">
+          <div class="notes-lbl">notes — ${sec.name}</div>
+          <textarea placeholder="mnemonics, resources, key points..." onchange="saveNote('${noteKey}',this.value)">${noteVal}</textarea>
+        </div>`:''}
+      </div>
+    </div>`;
+  }
+
+  const searchBar = `<div class="search-bar">
+    <input type="text" placeholder="search topics..." value="${searchQ}" oninput="doSearch(this.value)" />
+    ${filterBtns}
+  </div>`;
+
+  document.getElementById('app').innerHTML = header + statsStrip + tabs +
+    (ST.view==='list' ? searchBar : '') + viewHtml +
+    (modal ? renderModal() : '');
+
+  if(showAddInline) {
+    const el = document.getElementById('new-t-input');
+    if(el){ el.focus(); el.addEventListener('keydown',e=>{ if(e.key==='Enter') doAddTopic(ST.sections[ST.selSection]?.id); if(e.key==='Escape') hideAddInline(); }); }
+  }
+}
+
+function renderModal() {
+  if(modal==='date') return `<div class="modal-bg" onclick="closeModal()"><div class="modal" onclick="event.stopPropagation()">
+    <h3>set exam date</h3>
+    <input type="date" id="date-input" value="${ST.examDate}" />
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="closeModal()">cancel</button>
+      <button class="btn-primary" onclick="saveDate()">save</button>
+    </div>
+  </div></div>`;
+  if(modal==='add-sec') return `<div class="modal-bg" onclick="closeModal()"><div class="modal" onclick="event.stopPropagation()">
+    <h3>add new section</h3>
+    <input type="text" id="new-sec-input" placeholder="e.g. Dermatology" autofocus />
+    <div class="modal-btns">
+      <button class="btn-ghost" onclick="closeModal()">cancel</button>
+      <button class="btn-primary" onclick="doAddSection()">add section</button>
+    </div>
+  </div></div>`;
+  return '';
+}
+
+function render() { renderApp(); }
+
+function setView(v) { ST.view=v; showAddInline=false; save(); render(); }
+function selSection(i) { ST.selSection=i; showAddInline=false; save(); render(); }
+function goSection(i) { ST.selSection=i; ST.view='list'; save(); render(); }
+function setFilter(v) { filterStatus=v; render(); }
+function doSearch(q) { searchQ=q; render(); }
+function openDateModal() { modal='date'; render(); }
+function openAddSectionModal() { modal='add-sec'; render(); setTimeout(()=>{ const el=document.getElementById('new-sec-input'); if(el){el.focus();el.addEventListener('keydown',e=>{if(e.key==='Enter')doAddSection();if(e.key==='Escape')closeModal()});} },50); }
+function closeModal() { modal=null; render(); }
+function showAdd() { showAddInline=true; render(); }
+function hideAddInline() { showAddInline=false; render(); }
+
+function saveDate() {
+  const v = document.getElementById('date-input')?.value;
+  if(v){ ST.examDate=v; save(); } modal=null; render();
+}
+function doAddSection() {
+  const v = document.getElementById('new-sec-input')?.value?.trim();
+  if(!v) return;
+  ST.sections.push({id:nextId++,name:v,subtopics:[]});
+  ST.selSection=ST.sections.length-1; ST.view='list';
+  modal=null; showAddInline=true; save(); render();
+}
+function doAddTopic(secId) {
+  const v = document.getElementById('new-t-input')?.value?.trim();
+  if(!v) return;
+  const sec = ST.sections.find(s=>s.id===secId);
+  if(sec){ sec.subtopics.push({id:nextId++,name:v,s:0}); save(); }
+  showAddInline=false; render();
+}
+function cycleStatus(secId,tId) {
+  const sec=ST.sections.find(s=>s.id===secId);
+  if(!sec) return;
+  const t=sec.subtopics.find(t=>t.id===tId);
+  if(t){ t.s=(t.s+1)%4; save(); render(); }
+}
+function delTopic(secId,tId) {
+  const sec=ST.sections.find(s=>s.id===secId);
+  if(sec){ sec.subtopics=sec.subtopics.filter(t=>t.id!==tId); save(); render(); }
+}
+function saveNote(key,val) {
+  if(!ST.notes) ST.notes={};
+  ST.notes[key]=val; save();
+}
+
+load();
+</script>
